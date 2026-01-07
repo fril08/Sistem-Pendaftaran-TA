@@ -1,15 +1,18 @@
-<?php  
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
-error_reporting(0);
+$env = parse_ini_file(__DIR__ . "/../.env");
 
-//Database Configuration
-$db_name 	= "daftar_tugas_akhir";
-$host		= "localhost";
-$username	= "root";
-$password	= "";
+$host = $env["DB_HOST"];
+$port = $env["DB_PORT"];
+$db   = $env["DB_DATABASE"];
+$user = $env["DB_USERNAME"];
+$pass = $env["DB_PASSWORD"];
 
-//make connection to database
-$conn 		= mysqli_connect($host,$username,$password,$db_name) or die("Database connection error!");
+$conn = mysqli_connect($host, $user, $pass, $db, $port);
 
-
+if (!$conn) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
 ?>
